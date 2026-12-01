@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             try {
                 //hacer la peticion a la API
-                const respuesta = await fetch('http://127.0.0.1:8000/usuarios/login', {
+                const respuesta = await fetch('http://127.0.0.1:8001/usuarios/login', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'
@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             try {
                 //hacer la peticion a la API
-                const respuesta = await fetch('http://127.0.0.1:8000/usuarios/registro', {
+                const respuesta = await fetch('http://127.0.0.1:8001/usuarios/registro', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'

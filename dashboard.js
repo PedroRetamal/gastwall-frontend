@@ -113,7 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
         };
         
         try {
-            const respuesta = await fetchConToken('http://127.0.0.1:8000/transacciones', {
+            const respuesta = await fetchConToken('http://127.0.0.1:8001/transacciones', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(datos)
@@ -163,7 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function cargarTransacciones() {
         try {
-            const respuesta = await fetchConToken('http://127.0.0.1:8000/transacciones');
+            const respuesta = await fetchConToken('http://127.0.0.1:8001/transacciones');
             const transacciones = await respuesta.json();
 
             const contenedor = document.querySelector('#tabla-transacciones');
@@ -236,8 +236,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function cargarOpcionesFormulario() {
         try {
-            const respuestaCategoria = await fetchConToken('http://127.0.0.1:8000/categorias');
-            const respuestaCuenta = await fetchConToken('http://127.0.0.1:8000/cuentas');
+            const respuestaCategoria = await fetchConToken('http://127.0.0.1:8001/categorias');
+            const respuestaCuenta = await fetchConToken('http://127.0.0.1:8001/cuentas');
             const categorias = await respuestaCategoria.json();
             const cuentas = await respuestaCuenta.json();
 
@@ -274,7 +274,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function cargarCuentas() {
         try {
-            const respuesta = await fetchConToken('http://127.0.0.1:8000/cuentas');
+            const respuesta = await fetchConToken('http://127.0.0.1:8001/cuentas');
             const cuentas = await respuesta.json();
 
             tablaCuentas.innerHTML = '';
@@ -329,7 +329,7 @@ document.addEventListener('DOMContentLoaded', () => {
             btnGuardar.textContent = 'Creando...';
 
             try {
-                const respuesta = await fetchConToken('http://127.0.0.1:8000/cuentas', {
+                const respuesta = await fetchConToken('http://127.0.0.1:8001/cuentas', {
                     method: 'POST',
                     headers: { 'Content-type': 'application/json' },
                     body: JSON.stringify({ nombre: nombre })
@@ -355,7 +355,7 @@ document.addEventListener('DOMContentLoaded', () => {
     async function borrarCuenta(id) { 
         if(!confirm('¿Seguro que quieres eliminar esta cuenta?')) return;
         try {
-            const respuesta = await fetchConToken(`http://127.0.0.1:8000/cuentas/${id}`, { method: 'DELETE' });
+            const respuesta = await fetchConToken(`http://127.0.0.1:8001/cuentas/${id}`, { method: 'DELETE' });
             if (respuesta.status === 204 || respuesta.ok) {
                 cargarCuentas();
                 cargarOpcionesFormulario();
@@ -373,7 +373,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!tablaCategorias) return;
 
         try {
-            const respuesta = await fetchConToken('http://127.0.0.1:8000/categorias');
+            const respuesta = await fetchConToken('http://127.0.0.1:8001/categorias');
             const categorias = await respuesta.json();
 
             tablaCategorias.innerHTML = '';
@@ -423,7 +423,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const tipo = document.getElementById('tipo-categoria').value;
             
             try {
-                const respuesta = await fetchConToken('http://127.0.0.1:8000/categorias', {
+                const respuesta = await fetchConToken('http://127.0.0.1:8001/categorias', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ nombre: nombre, tipo: tipo })
@@ -445,7 +445,7 @@ document.addEventListener('DOMContentLoaded', () => {
     async function borrarCategoria(id) {
         if (!confirm('¿Seguro que quieres eliminar esta categoría?')) return;
         try {
-            const respuesta = await fetchConToken(`http://127.0.0.1:8000/categorias/${id}`, { method: 'DELETE' });
+            const respuesta = await fetchConToken(`http://127.0.0.1:8001/categorias/${id}`, { method: 'DELETE' });
 
             if (respuesta.status === 204 || respuesta.ok) {
                 cargarCategorias();
